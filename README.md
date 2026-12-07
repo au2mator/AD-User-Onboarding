@@ -17,6 +17,7 @@ A ready-to-use PowerShell service for the **au2mator Self-Service Portal**: acti
 
 ## Requirements
 
+- au2mator 5.0.8 or later for the au2mator Hook (default, `$a2m_useau2matorHook = $true`). With older versions set `$a2m_useau2matorHook = $false`; the script then reads the request data from the au2mator database.
 - au2mator Self-Service Portal with the PowerShell runner configured (see *Getting Started*).
 - PowerShell module: `ActiveDirectory`.
 - Stored credentials in the au2mator credential store (`Import-CliXml`), see the au2mator documentation on stored credentials.
@@ -53,6 +54,8 @@ Main PowerShell commands in the custom code region: `Get-ADOrganizationalUnit`, 
 - v 1.1 Added SMTP Port
 - v 1.2 applied v1.3 Template, code designs, Powershell 7 ready, au2mator 4.0
 - Initial release: 22.08.2020, last update: 29.12.2020
+- v 2.0 Migrated to Code Template V 2.0 (au2mator Hook, `a2m_` variables, KeyVault/Stored/Other authentication, multi-language mails), 07.12.2026
+- v 2.1 Bugfixes, 07.12.2026
 
 ## FAQ
 
