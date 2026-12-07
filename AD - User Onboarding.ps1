@@ -11,6 +11,7 @@
 # v 1.2 applied v1.3 Template, code designs, Powershell 7 ready, au2mator 4.0
 # v 2.0 Migrated to Code Template V 2.0 (au2mator Hook, a2m_ variables, KeyVault/Stored/Other authentication,
 #       multi language mails via Graph API or SMTP, multi language end user texts, log levels)
+# v 2.1 Bugfixes: log type of the phone error, typo in EN end user text
 #
 # Init Release: 22.08.2020
 # Last Update: 07.12.2026
@@ -875,7 +876,7 @@ Function Get-EndUserText {
         "Created_AdditionalHTML"        = "<br>User {DisplayName} has been created<br>Username: {UPN}<br>"
         "Failed_au2matorReturn"         = "Failed to create the User, Error: {Error}"
         "CreateFailed_AdditionalHTML"   = "<br>Failed to create User<br>Error: {Error}"
-        "AddressFailed_AdditionalHTML"  = "<br>Failed to update User Adresse Details<br>"
+        "AddressFailed_AdditionalHTML"  = "<br>Failed to update User Address Details<br>" # Fix v2.1: typo "Adresse"
         "PhoneFailed_AdditionalHTML"    = "<br>Failed to update Phone Details<br>"
         "AdvancedFailed_AdditionalHTML" = "<br>Failed to update Advanced Details<br>"
         "GroupFailed_AdditionalHTML"    = "<br>failed to add User to Group: {Group}<br>"
@@ -1279,7 +1280,7 @@ try {
 
         }
         catch {
-            Write-au2matorLog -Type INFO -Text "Failed to update Phone Details, Error: $_"
+            Write-au2matorLog -Type ERROR -Text "Failed to update Phone Details, Error: $_" # Fix v2.1: log type ERROR (was INFO)
             $ErrorCount = 1
             $a2m_AdditionalHTML = Get-EndUserText -Language $TargetUser_Language -Key "PhoneFailed" -Type AdditionalHTML -Placeholders @{}
         }
